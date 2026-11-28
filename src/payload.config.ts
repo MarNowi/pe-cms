@@ -27,6 +27,7 @@ import sharp from 'sharp'
 import { Ratgeber } from './collections/Ratgeber'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { RecruitingCampaign } from './globals/RecruitingCampaign'
 import { imageConverterPlugin } from 'payload-img-convert'
 
 const filename = fileURLToPath(import.meta.url)
@@ -55,6 +56,7 @@ export default buildConfig({
   },
 
   collections: [Users, Media, Ratgeber],
+  globals: [RecruitingCampaign],
 
   editor: lexicalEditor({
     features: () => [
