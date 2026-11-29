@@ -21,7 +21,7 @@ async function main() {
         experience: 'Meister seit 2001 · Photovoltaik-Erfahrung seit 2003',
         bio: 'Seit über 20 Jahren in der Planung und Umsetzung von Energiesystemen tätig. Schwerpunkte sind Photovoltaik, Stromspeicher, offene Systemarchitekturen und herstellerunabhängiges Energiemanagement.',
         portraitUrl: 'https://peak-energy.gmbh/images/avatars/Marcel.png',
-        profileUrl: 'https://peak-energy.gmbh/team',
+        profileUrl: 'https://peak-energy.gmbh/team#team-marcel',
         published: true,
       },
       {
@@ -32,7 +32,7 @@ async function main() {
         experience: '50 Jahre Berufserfahrung · 40 Jahre Meister',
         bio: 'Manfred verantwortet die elektrotechnische Prüfung, Netzanmeldung und Inbetriebnahme unserer Anlagen. Seine Schwerpunkte sind normgerechte elektrische Installation, Netzbetreibervorgaben sowie Messung, Prüfung und technische Dokumentation.',
         portraitUrl: 'https://peak-energy.gmbh/images/avatars/Manfred.png',
-        profileUrl: 'https://peak-energy.gmbh/team',
+        profileUrl: 'https://peak-energy.gmbh/team#team-manfred',
         published: true,
       },
     ]
