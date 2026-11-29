@@ -26,9 +26,10 @@ async function main() {
       },
       {
         slug: 'manfred',
-        name: 'Manfred',
+        name: 'Manfred Voetmann',
         qualification: 'Elektrotechnikmeister',
         role: 'Elektrotechnik & Inbetriebnahme · PEAK.Energy GmbH',
+        experience: '50 Jahre Berufserfahrung · 40 Jahre Meister',
         bio: 'Manfred verantwortet die elektrotechnische Prüfung, Netzanmeldung und Inbetriebnahme unserer Anlagen. Seine Schwerpunkte sind normgerechte elektrische Installation, Netzbetreibervorgaben sowie Messung, Prüfung und technische Dokumentation.',
         portraitUrl: 'https://peak-energy.gmbh/images/avatars/Manfred.png',
         profileUrl: 'https://peak-energy.gmbh/team',
