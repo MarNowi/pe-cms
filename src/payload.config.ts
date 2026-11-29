@@ -25,6 +25,7 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 import { Ratgeber } from './collections/Ratgeber'
+import { AuthorProfiles } from './collections/AuthorProfiles'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { RecruitingCampaign } from './globals/RecruitingCampaign'
@@ -55,7 +56,7 @@ export default buildConfig({
     },
   },
 
-  collections: [Users, Media, Ratgeber],
+  collections: [Users, Media, AuthorProfiles, Ratgeber],
   globals: [RecruitingCampaign],
 
   editor: lexicalEditor({

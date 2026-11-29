@@ -324,6 +324,28 @@ export const Ratgeber: CollectionConfig = {
       },
     },
     {
+      name: 'author',
+      label: 'Fachautor',
+      type: 'relationship',
+      relationTo: 'author-profiles',
+      filterOptions: { published: { equals: true } },
+      admin: {
+        position: 'sidebar',
+        description: 'Nur zuordnen, wenn die Person die fachliche Verantwortung für den Artikel übernimmt.',
+      },
+    },
+    {
+      name: 'reviewedBy',
+      label: 'Fachlich geprüft durch',
+      type: 'relationship',
+      relationTo: 'author-profiles',
+      filterOptions: { published: { equals: true } },
+      admin: {
+        position: 'sidebar',
+        description: 'Optional. Nur nach tatsächlich erfolgter fachlicher Prüfung eintragen.',
+      },
+    },
+    {
       name: 'teaser',
       label: 'Kurzbeschreibung / Teaser',
       type: 'textarea',
