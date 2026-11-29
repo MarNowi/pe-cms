@@ -12,25 +12,9 @@ async function main() {
 
   const payload = await getPayload({ config })
   try {
-    const slug = 'marcel-nowitzki'
-    const existing = await payload.find({
-      collection: 'author-profiles',
-      where: { slug: { equals: slug } },
-      limit: 1,
-      depth: 0,
-      overrideAccess: true,
-    })
-
-    if (existing.docs.length) {
-      console.log('Autorenprofil existiert bereits. Keine Änderungen.')
-      return
-    }
-
-    await payload.create({
-      collection: 'author-profiles',
-      overrideAccess: true,
-      data: {
-        slug,
+    const profiles = [
+      {
+        slug: 'marcel-nowitzki',
         name: 'Marcel Nowitzki',
         qualification: 'Handwerksmeister',
         role: 'Mitgründer & Geschäftsführer der PEAK.Energy GmbH',
@@ -40,8 +24,40 @@ async function main() {
         profileUrl: 'https://peak-energy.gmbh/team',
         published: true,
       },
-    })
-    console.log('Autorenprofil angelegt. Keine Artikel geändert.')
+      {
+        slug: 'manfred',
+        name: 'Manfred',
+        qualification: 'Elektrotechnikmeister',
+        role: 'Elektrotechnik & Inbetriebnahme · PEAK.Energy GmbH',
+        bio: 'Manfred verantwortet die elektrotechnische Prüfung, Netzanmeldung und Inbetriebnahme unserer Anlagen. Seine Schwerpunkte sind normgerechte elektrische Installation, Netzbetreibervorgaben sowie Messung, Prüfung und technische Dokumentation.',
+        portraitUrl: 'https://peak-energy.gmbh/images/avatars/Manfred.png',
+        profileUrl: 'https://peak-energy.gmbh/team',
+        published: true,
+      },
+    ]
+
+    for (const profile of profiles) {
+      const existing = await payload.find({
+        collection: 'author-profiles',
+        where: { slug: { equals: profile.slug } },
+        limit: 1,
+        depth: 0,
+        overrideAccess: true,
+      })
+
+      if (existing.docs.length) {
+        console.log(`Autorenprofil ${profile.name} existiert bereits. Keine Änderungen.`)
+        continue
+      }
+
+      await payload.create({
+        collection: 'author-profiles',
+        overrideAccess: true,
+        data: profile,
+      })
+      console.log(`Autorenprofil ${profile.name} angelegt.`)
+    }
+    console.log('Keine Artikel geändert.')
   } finally {
     await payload.destroy()
   }
