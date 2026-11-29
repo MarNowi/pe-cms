@@ -20,6 +20,6 @@ export const RecruitingCampaign: GlobalConfig = {
     { name: 'description', type: 'textarea', required: true, defaultValue: 'Wir suchen Menschen, die nicht einfach verkaufen, sondern Kunden mit ehrlicher Beratung und intelligenten Energielösungen begeistern.', maxLength: 280 },
     { name: 'cta', type: 'text', required: true, defaultValue: 'Teil von PEAK werden', maxLength: 60 },
     { name: 'href', label: 'Karriere-Link', type: 'text', required: true, defaultValue: '/karriere/sales', maxLength: 120,
-      validate: (value) => typeof value === 'string' && /^\/karriere(?:\/[a-z0-9-]+)*\/?$/.test(value) ? true : 'Bitte einen internen Karriere-Link eingeben.' },
+      validate: (value: unknown) => typeof value === 'string' && /^\/karriere(?:\/[a-z0-9-]+)*\/?$/.test(value) ? true : 'Bitte einen internen Karriere-Link eingeben.' },
   ],
 }
