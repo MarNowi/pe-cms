@@ -424,6 +424,93 @@ export const Ratgeber: CollectionConfig = {
             { name: 'beschriftung', label: 'Beschriftung', type: 'text' },
           ],
         },
+        // Ratgeber 2.0: rein deklarative, optional einsetzbare Bausteine.
+        // Erst nach Freigabe des Website-Renderers in veröffentlichten Artikeln einsetzen.
+        {
+          slug: 'conversion',
+          labels: { singular: 'Beratungs-Funnel', plural: 'Beratungs-Funnel' },
+          fields: [
+            { name: 'titel', label: 'Titel', type: 'text', required: true, maxLength: 100 },
+            { name: 'text', label: 'Einleitung', type: 'textarea', maxLength: 420 },
+            {
+              name: 'ziel',
+              label: 'Ziel (Website ordnet die Route zu)',
+              type: 'select',
+              required: true,
+              options: [
+                { label: 'Unabhängigkeitsrechner', value: 'unabhaengigkeitsrechner' },
+                { label: 'PV-Beratung', value: 'solaranlage' },
+                { label: 'Speicherberatung', value: 'stromspeicher' },
+                { label: 'Wallbox-Beratung', value: 'wallbox' },
+                { label: 'Wärmepumpenberatung', value: 'waermepumpe' },
+                { label: 'Gewerbeberatung', value: 'gewerbe' },
+              ],
+            },
+            { name: 'buttonText', label: 'Button-Text', type: 'text', required: true, maxLength: 60 },
+            {
+              name: 'vertrauen',
+              label: 'Vertrauenshinweise anzeigen',
+              type: 'checkbox',
+              defaultValue: false,
+              admin: { description: 'Nur tatsächlich für die jeweilige Leistung geltende Hinweise anzeigen.' },
+            },
+          ],
+        },
+        {
+          slug: 'infografik',
+          labels: { singular: 'Technische Infografik', plural: 'Technische Infografiken' },
+          fields: [
+            { name: 'titel', label: 'Titel', type: 'text', required: true, maxLength: 120 },
+            {
+              name: 'vorlage',
+              label: 'Grafikvorlage (zentral im Frontend)',
+              type: 'select',
+              required: true,
+              options: [
+                { label: 'V2L, V2H und V2G', value: 'v2l-v2h-v2g' },
+                { label: 'Bidirektionales Laden: AC und DC', value: 'bidi-ac-dc' },
+              ],
+            },
+            { name: 'erklaerung', label: 'Textalternative / Erklärung', type: 'textarea', required: true, maxLength: 1200 },
+            { name: 'quelle', label: 'Quellen- / Modellhinweis', type: 'textarea', maxLength: 500 },
+          ],
+        },
+        {
+          slug: 'diagramm',
+          labels: { singular: 'Interaktives Diagramm', plural: 'Interaktive Diagramme' },
+          fields: [
+            { name: 'titel', label: 'Titel', type: 'text', required: true, maxLength: 120 },
+            {
+              name: 'vorlage',
+              label: 'Diagrammvorlage',
+              type: 'select',
+              required: true,
+              options: [{ label: 'V2H: Teillast und Verluste', value: 'v2h-teillast' }],
+            },
+            { name: 'betriebsverbrauchW', label: 'Angenommener zusätzlicher Betriebsverbrauch (W)', type: 'number', required: true, min: 0, max: 500, defaultValue: 100 },
+            { name: 'erklaerung', label: 'Textalternative / Annahmen', type: 'textarea', required: true, maxLength: 1200 },
+          ],
+        },
+        {
+          slug: 'rechner',
+          labels: { singular: 'Interaktiver Rechner', plural: 'Interaktive Rechner' },
+          fields: [
+            { name: 'titel', label: 'Titel', type: 'text', required: true, maxLength: 120 },
+            {
+              name: 'vorlage',
+              label: 'Rechnervorlage',
+              type: 'select',
+              required: true,
+              options: [{ label: 'V2H: Wirtschaftlichkeit', value: 'v2h-wirtschaftlichkeit' }],
+            },
+            { name: 'mehrinvestitionEuro', label: 'Mehrinvestition (Euro)', type: 'number', required: true, min: 0, max: 50000, defaultValue: 3000 },
+            { name: 'nutzenergieKwhJahr', label: 'Zusätzlich im Haus genutzte Energie (kWh/Jahr)', type: 'number', required: true, min: 0, max: 20000, defaultValue: 1500 },
+            { name: 'wirkungsgradProzent', label: 'Gesamtwirkungsgrad (%)', type: 'number', required: true, min: 1, max: 100, defaultValue: 80 },
+            { name: 'strompreisCent', label: 'Vermiedener Strombezug (ct/kWh)', type: 'number', required: true, min: 0, max: 100, defaultValue: 35 },
+            { name: 'einspeiseverguetungCent', label: 'Entgangene Einspeisevergütung (ct/kWh)', type: 'number', required: true, min: 0, max: 100, defaultValue: 8 },
+            { name: 'erklaerung', label: 'Annahmen und Grenzen', type: 'textarea', required: true, maxLength: 1200 },
+          ],
+        },
         {
           slug: 'cta',
           labels: { singular: 'Call-to-Action', plural: 'Call-to-Actions' },
