@@ -1,4 +1,5 @@
 import { upsertRatgeberArticle } from './_articleFactory.mjs'
+import { withBidirektionalesLadenVisuals } from './_bidiVisuals.mjs'
 import {
   t,
   bold,
@@ -51,7 +52,7 @@ const article = {
       t('Der Batterieverschleiß hängt vom Ladezustand, der Temperatur, der Leistung, dem Energiedurchsatz und der Zellchemie ab. Herstellerfreigabe und Garantiebedingungen sind entscheidend.'),
     ),
   ],
-  inhalt: [
+  inhalt: withBidirektionalesLadenVisuals([
     textBlock(
       h('h2', t('Die Idee: 60 kWh stehen nutzlos in der Garage')),
       p(
@@ -236,7 +237,7 @@ const article = {
       buttonText: 'Beratung anfragen',
       buttonLink: '/kontakt',
     }),
-  ],
+  ]),
   faq: [
     faqItem(
       'Welche Autos können heute bidirektional laden?',
